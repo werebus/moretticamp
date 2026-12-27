@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require 'timecop'
-
 RSpec.configure do |config|
   config.filter_run_when_matching :focus
 
@@ -21,6 +19,4 @@ RSpec.configure do |config|
     mocks.syntax = :expect
     mocks.verify_partial_doubles = true
   end
-
-  Timecop.safe_mode = true
 end
