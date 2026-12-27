@@ -15,7 +15,7 @@ RSpec.describe User do
     end
 
     it 'excludes users with events older than 5 years' do
-      Timecop.freeze(6.years.ago) do
+      travel_to(6.years.ago) do
         create :season, :now
         create :event, :now, user: user
       end

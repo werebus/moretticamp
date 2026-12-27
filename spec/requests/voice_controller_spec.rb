@@ -18,16 +18,13 @@ RSpec.describe VoiceController do
   let(:first_speech) { response_content('Say').first.text }
   let!(:season) { create :season }
 
-  around do |example|
-    date = Time.zone.now.to_date.change(month: 4, day: 15)
-    Timecop.travel(date) { example.run }
-  end
-
   before do
     Rails.application.credentials.twilio_account_sid = valid_call_params[:AccountSid]
     Rails.application.credentials.camp_phone_number = valid_call_params[:From]
     FactoryBot.reload
     create_list :event, 5, :sequenced
+    date = Time.zone.now.to_date.change(month: 4, day: 15)
+    travel_to(date)
     post webhook_path, params:
   end
 
