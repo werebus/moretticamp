@@ -10,6 +10,13 @@ window.addEventListener('turbo:load', () => {
     return
   }
 
+  let initialDate = new Date()
+  try {
+    initialDate = localStorage.getItem('eventCalendarCurrentDate') ?? initialDate
+  } catch {
+    // Browsers may block access to local storage. Fall back to today.
+  }
+
   const calendar = new Calendar(calEl, {
     plugins: [themePlugin, dayGridPlugin],
     toolbarTitleClass: 'cal-title',
@@ -33,11 +40,14 @@ window.addEventListener('turbo:load', () => {
       if (e.response.status === 401) { window.location.reload(false) }
     },
     datesSet: function (dateInfo) {
-      localStorage.setItem('eventCalendarCurrentDate', dateInfo.view.currentStart.toISOString())
+      const date = dateInfo.view.currentStart.toISOString()
+      try {
+        localStorage.setItem('eventCalendarCurrentDate', date)
+      } catch {
+        // A blocked or full store should not interrupt rendering or navigation.
+      }
     },
-    initialDate: localStorage.getItem('eventCalendarCurrentDate') !== null
-      ? localStorage.getItem('eventCalendarCurrentDate')
-      : new Date(),
+    initialDate,
     validRange: {
       start: calEl.dataset.startDate,
       end: calEl.dataset.endDate
